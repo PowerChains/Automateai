@@ -2,6 +2,10 @@ import { BaseAdapter } from '../adapter';
 import { AdapterResult, Lead } from '../types';
 import axios from 'axios';
 
+/**
+ * FacebookAdapter connects to the Facebook Graph API and returns page-level leads.
+ * It supports token-driven access and returns Facebook page metadata.
+ */
 export class FacebookAdapter extends BaseAdapter {
   accessToken?: string;
 
@@ -14,10 +18,11 @@ export class FacebookAdapter extends BaseAdapter {
   }
 
   async fetchLeads(params?: any): Promise<AdapterResult> {
-    if (!this.accessToken) return { success: false, error: 'Missing Facebook Access Token' };
+    if (!this.accessToken) {
+      return { success: false, error: 'Missing Facebook access token' };
+    }
 
     try {
-      // Fetch Facebook pages/businesses for the user
       const url = `https://graph.facebook.com/v18.0/me/accounts?fields=id,name,category,about,website,phone&access_token=${this.accessToken}`;
       const resp = await axios.get(url);
       const pages = resp.data.data || [];
