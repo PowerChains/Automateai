@@ -1,0 +1,16 @@
+{
+  "name": "automateai",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "bootstrap": "npm install",
+    "dev:api": "npm --workspace=@automateai/api run dev",
+    "dev:frontend": "npm --workspace=@automateai/frontend run dev",
+    "build": "npm run -s build --workspaces",
+    "lint": "echo \"no lint configured\"",
+    "test": "echo \"no tests\""
+  }
+}
